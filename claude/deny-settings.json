@@ -1,0 +1,10 @@
+{
+  "disableClaudeAiConnectors": true,
+  "permissions": {
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh api:*)"
+    ]
+  }
+}
