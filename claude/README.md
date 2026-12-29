@@ -14,14 +14,14 @@ That means the agent will not prompt for permission to run tools such as bash sc
 
 **NOTE IT STILL COMES WITH RISKS**.
 
-Containerising the agent limits its file system access, and there are various other safeguards to prevent it escaping the container.  For example: the agent isn't permitted to push local changes to a remote git repo. Those are intended to minimise the risk of the agent doing undesirable things.  It can't, however, fully mitigate the risk that the agent finds a way to escape the intended boundaries.
+Containerising the agent limits its file system access, and there are various other safeguards to prevent it escaping.  For example: the agent isn't permitted to push local changes to a remote git repo. Those are intended to minimise the risk of it doing undesirable things.  It can't, however, fully mitigate the risk that the agent finds a way to escape the intended boundaries.
 
 ## Setup
 
 1. Install Docker
 1. Clone this repo: `git clone https://github.com/sfinnie/agent_container`
 1. `cd claude`
-1. Run `build_claude_container.sh` to build the claude container 
+1. Run `build_claude_container.sh`  
 1. Optional: run `deploy.sh` to copy `run_claude_container.sh` to `~/.local/bin` so it can be run from the PATH.  Copy elsewhere if preferred, it's self-contained.
 
 ## Usage
@@ -34,6 +34,6 @@ clauto
 
 ## Removal
 
-1. Run `rm_claude_container.sh` to delete the Docker imates
+1. Run `rm_claude_container.sh` to delete the Docker image
 1. Delete `run_claude_container.sh` from `~/.local/bin` (or wherever you put on your PATH, if anywhere). 
 
