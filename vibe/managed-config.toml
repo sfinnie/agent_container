@@ -1,0 +1,83 @@
+# Root-owned Vibe policy, loaded above approval policies, agent profiles, CLI
+# flags, environment variables, and project/user configuration.
+#
+# This is defense in depth, not a sandbox. Vibe's own documentation describes
+# managed config as a client-side control; the container mounts, dropped
+# privileges, and absence of host/remote credentials outside the workspace are
+# the actual boundary.
+
+# Do not load project/user MCP servers or connectors. In particular, this keeps
+# a write-scoped connector from bypassing Bash command rules. Vibe's local
+# web_fetch implementation is separate; outbound network access is not blocked.
+enable_mcp = false
+enable_connectors = false
+
+# Rebuild the image to update Vibe. Otherwise an update would be written to an
+# ephemeral container layer and downloaded again on the next run.
+enable_update_checks = false
+enable_telemetry = false
+enable_otel = false
+
+# Project/user configuration must not silently select auto-approve or enable the
+# config-driven bypass. An explicit --auto-approve/--yolo request remains available.
+default_approval_policy = "accept-edits"
+bypass_tool_permissions = false
+
+# Do not let a project hide the safer defaults and force an auto-approve fallback.
+# This allow-all is only the container default; cloud-admin lists above it still win.
+enabled_agents = ["re:.*"]
+disabled_agents = []
+
+# Refuse tool access outside the workspace instead of prompting in modes that use
+# Vibe's per-call permission resolver. Auto-approve bypasses this resolver, just
+# as it bypasses the denylists below. Shell path inspection also cannot understand
+# every indirection, so neither control replaces the container boundary.
+outside_workdir = "deny"
+
+# Vibe replaces the default denylist when this key is set. Preserve its POSIX
+# defaults and add the same remote-write speed bumps used by the Claude container.
+# These rules apply in permission-checking modes; auto-approve bypasses them.
+# Prefix rules are also bypassable (for example with git -C or a subprocess);
+# absence of write credentials outside the workspace is what actually prevents
+# an authenticated push through those external credential stores.
+[tools.bash]
+denylist = [
+  "gdb",
+  "pdb",
+  "passwd",
+  "nano",
+  "vim",
+  "vi",
+  "emacs",
+  "bash -i",
+  "sh -i",
+  "zsh -i",
+  "fish -i",
+  "dash -i",
+  "screen",
+  "tmux",
+  "git push",
+  "gh repo delete",
+  "gh api",
+]
+
+[tools.git_bash]
+denylist = [
+  "gdb",
+  "pdb",
+  "passwd",
+  "nano",
+  "vim",
+  "vi",
+  "emacs",
+  "bash -i",
+  "sh -i",
+  "zsh -i",
+  "fish -i",
+  "dash -i",
+  "screen",
+  "tmux",
+  "git push",
+  "gh repo delete",
+  "gh api",
+]
