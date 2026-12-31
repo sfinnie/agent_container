@@ -31,6 +31,7 @@ ENV LANG=C.UTF-8
 # is unavailable or ignored. Client-side settings are not the security boundary.
 ENV VIBE_HOME=/home/vibe/.vibe \
     VIBE_TOKEN_STORE=file \
+    VIBE_ACTIVE_MODEL=mistral-5-flash \
     VIBE_ENABLE_MCP=false \
     VIBE_ENABLE_CONNECTORS=false \
     VIBE_ENABLE_UPDATE_CHECKS=false \
